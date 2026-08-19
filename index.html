@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f3ea" />
+    <title>Pinboard — Make ideas visible</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Pinboard home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>pinboard</span>
+      </a>
+
+      <button class="board-title" id="boardTitle" aria-label="Rename board">
+        <span id="boardTitleText">Untitled brainstorm</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.7 6.3 3 3M5 19l3.4-.7L18.7 8a2.1 2.1 0 0 0-3-3L5.7 15.3 5 19Z"/></svg>
+      </button>
+
+      <div class="top-actions">
+        <span class="saved-state" id="savedState"><span></span> Saved</span>
+        <label class="project-picker-label" for="projectSelect">Project</label>
+        <select class="project-picker" id="projectSelect" aria-label="Switch project"></select>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="board-shell">
+        <div class="board" id="board" aria-label="Brainstorming canvas">
+          <div class="empty-state" id="emptyState">
+            <div class="empty-illustration" aria-hidden="true">
+              <span class="paper paper-one"></span>
+              <span class="paper paper-two"></span>
+              <span class="paper paper-three"></span>
+              <svg viewBox="0 0 100 100"><path d="M48 20c-14 0-25 10-25 24 0 9 5 15 11 20 4 3 5 6 5 10h18c0-4 1-7 5-10 6-5 11-11 11-20 0-14-11-24-25-24Z"/><path d="M39 81h18M42 88h12M48 10V4M21 21l-5-5M75 21l5-5"/></svg>
+            </div>
+            <p class="eyebrow">Your ideas have room here</p>
+            <h1>Start with one thought.</h1>
+            <p>Say it out loud or pin it down. We’ll help you find the shape of it.</p>
+            <div class="empty-actions">
+              <button class="primary-button" id="emptyRecord">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21m-4 0h8"/></svg>
+                Talk through an idea
+              </button>
+              <button class="secondary-button" data-add-note="yellow">Add a sticky note</button>
+            </div>
+            <p class="privacy-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="10" width="12" height="10" rx="2"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg> Your board stays in this browser</p>
+          </div>
+          <canvas class="doodle-canvas" id="doodleCanvas" aria-label="Doodle layer"></canvas>
+          <div class="cards-layer" id="cardsLayer"></div>
+        </div>
+
+        <div class="zoom-controls" aria-label="Zoom controls">
+          <button id="zoomOut" aria-label="Zoom out">−</button>
+          <span id="zoomValue">100%</span>
+          <button id="zoomIn" aria-label="Zoom in">+</button>
+          <button id="zoomFit" aria-label="Reset zoom" title="Reset zoom">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <aside class="insights-panel" id="insightsPanel" aria-hidden="true">
+        <div class="panel-head">
+          <div><p class="eyebrow">Idea synthesis</p><h2>The shape of your thinking</h2></div>
+          <button class="icon-button" id="closeInsights" aria-label="Close summary">×</button>
+        </div>
+        <div id="insightsContent"></div>
+      </aside>
+    </main>
+
+    <nav class="bottom-dock" aria-label="Board actions">
+      <button class="dock-action new-project-action" id="newProject">
+        <span class="dock-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+        <span>New project</span>
+      </button>
+      <span class="dock-divider"></span>
+      <button class="dock-action sticky-action" data-add-note="yellow">
+        <span class="dock-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v11l-5 5H5V4Z"/><path d="M14 20v-5h5"/></svg></span>
+        <span>Sticky note</span>
+      </button>
+      <button class="dock-action" id="addImage">
+        <span class="dock-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m6 17 4-4 3 3 2-2 3 3"/></svg></span>
+        <span>Picture</span>
+      </button>
+      <input id="imageInput" type="file" accept="image/*" hidden />
+      <button class="dock-action" id="doodleTool" aria-pressed="false">
+        <span class="dock-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 19 4.4-1 10.8-10.8a2 2 0 0 0-2.8-2.8L5.6 15.2 4 19Z"/><path d="m14.8 6 3.2 3.2M4 22h16"/></svg></span>
+        <span>Doodle</span>
+      </button>
+      <button class="record-button" id="recordButton" aria-label="Start voice capture">
+        <span class="record-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21m-4 0h8"/></svg></span>
+        <span class="record-copy"><strong id="recordLabel">Capture idea</strong><small id="recordHint">Start speaking</small></span>
+        <span class="record-waves" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </button>
+      <button class="dock-action" id="summarizeTool">
+        <span class="dock-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 13.5 8.5 19 10l-5.5 1.5L12 17l-1.5-5.5L5 10l5.5-1.5L12 3Z"/><path d="m18 16 .7 2.3L21 19l-2.3.7L18 22l-.7-2.3L15 19l2.3-.7L18 16Z"/></svg></span>
+        <span>Summarize</span>
+      </button>
+      <button class="dock-action" id="shareBoard">
+        <span class="dock-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.5m-7.6 6.9 7.6 4.5"/></svg></span>
+        <span>Share</span>
+      </button>
+      <button class="dock-action danger-action" id="resetBoard">
+        <span class="dock-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13M10 11v5m4-5v5"/></svg></span>
+        <span>Clear</span>
+      </button>
+    </nav>
+
+    <div class="doodle-toolbar" id="doodleToolbar" aria-label="Doodle controls" hidden>
+      <span class="doodle-label">Doodle mode</span>
+      <div class="doodle-colors" aria-label="Pen color">
+        <button class="pen-color active" data-pen-color="#24483d" style="--swatch:#24483d" aria-label="Dark green pen"></button>
+        <button class="pen-color" data-pen-color="#df5f72" style="--swatch:#df5f72" aria-label="Pink pen"></button>
+        <button class="pen-color" data-pen-color="#287b9a" style="--swatch:#287b9a" aria-label="Blue pen"></button>
+        <button class="pen-color" data-pen-color="#e2ad2d" style="--swatch:#e2ad2d" aria-label="Gold pen"></button>
+        <button class="pen-color" data-pen-color="#242424" style="--swatch:#242424" aria-label="Black pen"></button>
+      </div>
+      <label class="pen-size-label">Size <input id="penSize" type="range" min="2" max="18" value="5" /></label>
+      <button class="doodle-command" id="undoDoodle">Undo</button>
+      <button class="doodle-command" id="clearDoodles">Clear</button>
+      <button class="done-doodling" id="doneDoodling">Done</button>
+    </div>
+
+    <div class="voice-sheet" id="voiceSheet" role="dialog" aria-modal="true" aria-labelledby="voiceTitle" hidden>
+      <div class="voice-card">
+        <button class="voice-close" id="voiceClose" aria-label="Cancel recording">×</button>
+        <span class="live-badge"><i></i> Listening</span>
+        <h2 id="voiceTitle">Talk it out.</h2>
+        <p id="liveTranscript">Start speaking—pauses will become separate sticky notes.</p>
+        <div class="waveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="voice-actions">
+          <button class="secondary-button" id="voiceCancel">Cancel</button>
+          <button class="stop-button" id="voiceStop"><span></span> Finish & pin ideas</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="name-sheet" id="nameSheet" role="dialog" aria-modal="true" aria-labelledby="nameSheetTitle" hidden>
+      <form class="name-card" id="nameForm">
+        <p class="eyebrow" id="nameSheetEyebrow">New project</p>
+        <h2 id="nameSheetTitle">Give this project a name</h2>
+        <p>Keep it short—you can always rename it later.</p>
+        <label for="projectNameInput">Project name</label>
+        <input id="projectNameInput" maxlength="60" autocomplete="off" required />
+        <div class="name-actions">
+          <button class="secondary-button" type="button" id="nameCancel">Cancel</button>
+          <button class="primary-button" type="submit" id="nameSubmit">Create project</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
